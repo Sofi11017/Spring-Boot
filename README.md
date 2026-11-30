@@ -6,11 +6,11 @@ Repositorio educativo universitario de **10 sesiones**, dirigido a estudiantes c
 
 ## Estado actual
 
-Estructura documental inicial. Todavía no hay proyectos Spring Boot, código Java, dependencias, soluciones ni archivos pom.xml. Cada demo y cada laboratorio serán proyectos Maven independientes cuando se implementen. No habrá un pom.xml agregador en la raíz.
+Las sesiones 01 y 02 tienen demos Maven independientes y laboratorios documentados para practicar sobre la demo de cada sesión. Las demás sesiones están planificadas. No hay soluciones de laboratorios ni un pom.xml agregador en la raíz.
 
 ## Herramientas previstas
 
-Java 21, Spring Boot **3.5.16**, Maven e IntelliJ IDEA Community o Ultimate. JUnit 5.12.2 administrado por Boot. Spring Boot 3.5.16 se utiliza como base educativa local; su soporte comunitario finalizó. Antes de un despliegue productivo se debe revisar la versión y su soporte.
+Java 21, Spring Boot **4.1.2**, Maven e IntelliJ IDEA Community o Ultimate. JUnit Jupiter **6.0.3**, administrado por Boot. Se mantiene el stack real de la sesión 01. En IntelliJ utilizar **Bundled (Maven 3)**; groupId edu.jhcp.springboot y paquete edu.jhcp.springboot.commerce.
 
 ## Recorrido
 
@@ -34,7 +34,7 @@ Java 21, Spring Boot **3.5.16**, Maven e IntelliJ IDEA Community o Ultimate. JUn
 3. Abrir el README de la sesión y sus índices demo/ y labs/.
 4. Al implementar actividades, seguir las [normas de laboratorios](#normas-de-laboratorios) y las [plantillas documentales](README.md#plantillas-documentales).
 
-En esta etapa se puede abrir la raíz en IntelliJ como carpeta de documentación; no hay aplicación que ejecutar. Más adelante se importará por separado el pom.xml del proyecto deseado con JDK 21.
+Abre la raíz para navegar el curso e importa por separado el pom.xml de la demo que deseas ejecutar con JDK 21. Las demos no dependen del build de otras sesiones.
 
 ## Enfoque
 
@@ -48,13 +48,13 @@ Conservar material inicial y soluciones separados, usar datos ficticios y docume
 
 ## Evolución de Commerce API
 
-Estado: planificación; las capacidades de esta tabla aún no están implementadas.
+Estado: sesiones 01 y 02 implementadas en sus demos; las demás capacidades están planificadas.
 Caso transversal: un comercio necesita gestionar y publicar su catálogo, proteger su modificación y ejecutar la aplicación localmente.
 
 | Sesión | Incremento de Commerce API | Evidencia de aprendizaje |
 | --- | --- | --- |
 | [01](sessions/01-introduccion-spring-boot/README.md) | Ejecutar el arranque de Commerce API y reconocer su configuración básica. | La aplicación arranca y el estudiante explica los logs y corrige un error de ejecución. |
-| [02](sessions/02-dependencias-java-beans/README.md) | Separar una regla de precios de su consumidor mediante inyección por constructor. | Explica qué instancia administra Spring y verifica el cálculo sin levantar el contexto. |
+| [02](sessions/02-dependencias-java-beans/README.md) | Separar la bienvenida en WelcomeService y comparar las formas de inyección. | Explica IoC, ApplicationContext y DI; verifica delegación y respuesta HTTP. |
 | [03](sessions/03-introduccion-jpa/README.md) | Persistir y consultar productos con identidad propia. | Guardar y recuperar un producto conserva sus atributos; un identificador ausente no produce un resultado. |
 | [04](sessions/04-gestion-bases-datos-jpa/README.md) | Relacionar productos y categorías y delimitar operaciones transaccionales. | Las consultas filtran correctamente y una operación fallida no deja cambios parciales. |
 | [05](sessions/05-api-rest/README.md) | Exponer el catálogo mediante un contrato HTTP comprensible. | Los casos válidos respetan el contrato y las entradas inválidas se rechazan; no se exponen entidades directamente. |
@@ -68,7 +68,7 @@ Caso transversal: un comercio necesita gestionar y publicar su catálogo, proteg
 
 Cada sesión parte conceptualmente de la anterior, pero su futura demo será autosuficiente. Al preparar una nueva instantánea se copiará solamente la base necesaria, se documentará su procedencia y se validará de forma independiente. Un laboratorio nunca dependerá del build de otra sesión.
 
-Los criterios de cada fila orientan las pruebas, no describen funcionalidades ya existentes. El catálogo es el alcance obligatorio; pedidos, pagos y logística pueden discutirse como extensiones posteriores al curso.
+Los criterios de cada fila orientan las pruebas; solo las demos de las sesiones 01 y 02 están implementadas. El catálogo es el alcance obligatorio; pedidos, pagos y logística pueden discutirse como extensiones posteriores al curso.
 
 Cada README de sesión concreta objetivos, límites, actividades y comprobaciones acordes con el nivel de aprendizaje.
 
@@ -76,14 +76,14 @@ Cada README de sesión concreta objetivos, límites, actividades y comprobacione
 
 ### Principio
 
-Monorepo documental con proyectos futuros independientes. Commerce API es el mismo caso empresarial, no un único binario compartido entre sesiones. Cada instantánea incorpora únicamente conocimientos ya enseñados. No existen servicios distribuidos ni módulos Maven compartidos.
+Monorepo con demos independientes y progresión conceptual compartida. Commerce API es el mismo caso empresarial, no un único binario compartido entre sesiones. Cada instantánea incorpora únicamente conocimientos ya enseñados. No existen servicios distribuidos ni módulos Maven compartidos.
 
 ### Evolución
 
 | Sesiones | Flujo y responsabilidades | Paquetes que podrán aparecer |
 | --- | --- | --- |
-| 01 | main → arranque de servidor embebido y lectura de logs; sin endpoints propios | paquete base |
-| 02 | ejecutor de consola → servicio de precios → objetos en memoria | service, model, config según necesidad |
+| 01 | arranque → WelcomeController → JSON de bienvenida | paquete base |
+| 02 | WelcomeController → WelcomeService mediante DI | controller, service |
 | 03 | ejecutor → servicio → repositorio → H2; Product persistente | entity, repository |
 | 04 | servicio transaccional → repositorios de Product y Category | mismos paquetes, sin capa artificial adicional |
 | 05 | HTTP → controller → service → repository → base de datos | controller, dto |
@@ -103,17 +103,17 @@ El servicio coordina reglas y transacciones desde sesión 04; el repositorio res
 
 ### Decisiones de ejecución
 
-Sesión 01: creación desde IntelliJ con Spring Initializr y Spring Web, arranque del servidor embebido y lectura de logs, sin endpoints propios. Sesiones 02–04: reglas y persistencia mediante ejecutores de consola; no crear endpoints provisionales. H2 permite práctica reproducible sin servidor externo. Datos de prueba sintéticos y aislados; cualquier reinicialización de esquema se limita a perfiles didácticos y se explica.
+Sesión 01: creación desde IntelliJ con Spring Initializr y Spring Web, arranque, logs y endpoint básico de bienvenida. Sesión 02: servicio administrado e inyección de dependencias. Sesiones 03–04: reglas y persistencia mediante ejecutores de consola; no crear endpoints provisionales. H2 permite práctica reproducible sin servidor externo. Datos de prueba sintéticos y aislados; cualquier reinicialización de esquema se limita a perfiles didácticos y se explica.
 
 Sesiones 05–09: servidor embebido y API local. OpenAPI se mantiene alineado con respuestas y errores; en 08 se añade el esquema de autenticación y en 09 los permisos. No implementar un servidor de identidad completo: documentar el emisor didáctico y validar firma, expiración y claims pertinentes mediante bibliotecas mantenidas.
 
-Sesión 10: comparar JAR ejecutable con WAR para Tomcat externo 10.1 compatible con Jakarta. Documentar adaptación del inicializador, alcance provided del contenedor, context path, variables, puerto, logs, arranque y parada cuando se implemente. No mezclar Tomcat 9/javax con esta base. El despliegue obligatorio es local.
+Sesión 10: comparar JAR ejecutable con WAR para Tomcat externo 11.0 compatible con Jakarta Servlet 6.1. Documentar adaptación del inicializador, alcance provided del contenedor, context path, variables, puerto, logs, arranque y parada cuando se implemente. No mezclar Tomcat 9/javax con esta base. El despliegue obligatorio es local.
 
 ### Verificación y límites
 
 Cada instantánea deberá ejecutarse y probarse sin otras sesiones. Priorizar pruebas unitarias para reglas, integración acotada para persistencia y pruebas HTTP para contratos. En seguridad cubrir resultados permitidos y denegados; CORS no sustituye autenticación ni autorización. No desactivar CSRF sin explicar el modelo de credenciales y su riesgo.
 
-Las herramientas previstas y la limitación de soporte de Boot se describen al inicio de este README. Esta arquitectura no pretende ser una plataforma de producción.
+Las herramientas previstas y la versión de Boot se describen al inicio de este README. Esta arquitectura no pretende ser una plataforma de producción.
 
 ## Normas de laboratorios
 
@@ -125,11 +125,11 @@ Usar [la plantilla de laboratorio](README.md#plantilla-de-laboratorio). Incluir 
 
 ### Material inicial y solución
 
-Cuando se autorice implementar un laboratorio, labs/lab-NN-tema/README.md será el enunciado. starter/ contendrá un proyecto independiente, compilable, con trabajo pendiente claramente delimitado y sin implementaciones resueltas. Si se entregan pruebas inicialmente fallidas, declarar cuáles y por qué.
+En sesiones 01 y 02 se trabaja sobre la demo existente; no hay starter/ ni solution/. Para otras sesiones, cuando se autorice implementar un laboratorio, labs/lab-NN-tema/README.md será el enunciado. starter/ contendrá un proyecto independiente, compilable, con trabajo pendiente claramente delimitado y sin implementaciones resueltas. Si se entregan pruebas inicialmente fallidas, declarar cuáles y por qué.
 
 solution/ será otro proyecto independiente, creado únicamente por solicitud explícita; contendrá la solución de referencia, pruebas y explicación de decisiones. No dependerá de starter/ ni de demos. Un prefijo de carpeta no controla acceso: si la solución debe permanecer reservada al docente, no publicarla en el repositorio visible a estudiantes hasta el momento indicado.
 
-La demo de la sesión 01 tiene una guía de creación manual; los laboratorios todavía contienen índices documentales. No crear estas variantes, código ni pom.xml en esta etapa.
+La sesión 01 incluye cinco enunciados y la sesión 02 tres, sin soluciones. Los laboratorios posteriores siguen en planificación.
 
 ### Trabajo y evidencia
 
@@ -178,7 +178,7 @@ campus-spring-boot/
             └── README.md
 ```
 
-La estructura de sesión se repite para los diez temas del recorrido. Cada demo y laboratorio alojará su proyecto Maven independiente cuando se implemente.
+La estructura de sesión se repite para los diez temas del recorrido. Cada demo aloja un proyecto Maven independiente cuando se implementa; los labs de las sesiones 01 y 02 amplían la demo correspondiente.
 ## Plantillas documentales
 
 ### Plantilla de demo
