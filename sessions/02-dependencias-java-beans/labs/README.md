@@ -12,6 +12,16 @@ La demo separó WelcomeController de WelcomeService y conservó GET /api/welcome
 
 ## Organización y tiempo
 
+### Nivel de los ejercicios
+
+Resuelve los labs con los conceptos básicos practicados en clase: clases y métodos Java, Map con datos fijos, @RestController, @GetMapping, @Service y las formas de inyección por constructor, setter y campo con @Autowired donde corresponda. Prioriza nombres claros y comentarios breves que expliquen la inyección. No se requieren patrones avanzados, nuevas dependencias, bases de datos ni seguridad. El lab 3 combina estos mismos conceptos y toma como guía la prueba sencilla incluida en la demo.
+
+### Soluciones de referencia del docente
+
+Se reserva la carpeta local `Solucion/` dentro de estos labs para las soluciones de referencia. Está excluida mediante .gitignore y no forma parte del repositorio público. Actualmente no contiene código de solución. Las futuras soluciones deben mantener el nivel básico de la clase y explicar los pasos sin añadir funcionalidades ajenas a los enunciados. Los estudiantes continúan trabajando sobre el demo de sesión 02.
+
+### Tiempo disponible
+
 La práctica completa de clase dura 60 minutos, compartidos con la demo. Comienza el lab 1 si queda tiempo; retoma los pendientes en casa. Las estimaciones siguientes describen esfuerzo de práctica, no bloques adicionales garantizados en clase. El docente indicará fecha y medio de entrega.
 
 Conserva el puerto configurado, los paquetes bajo edu.jhcp.springboot.commerce y Maven **Bundled (Maven 3)**. No añadas dependencias, persistencia, seguridad ni interfaces sin necesidad. Los datos deben ser ficticios y fijos.
